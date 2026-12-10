@@ -13,6 +13,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .joinpoint import Joinpoint
+
 from . import data as D
 from . import descriptive as Desc
 from . import national as N
@@ -90,14 +92,28 @@ def run(nperm=4499, nboot=4999, nsim=2000):
     R["suppression_national"] = N.suppression_bounds(series, series9, T, T9)
     J = N.joinpoint_all(series, nperm=nperm)
     R["joinpoint"] = J
-    # joinpoint on the broad/narrow ratio (unweighted)
+    # joinpoint on the broad/C71 ratio, weighted by the delta-method variance of the log ratio
     from .joinpoint import Joinpoint
-    ratio = series["broad"].rate / series["narrow"].rate
-    jr = Joinpoint(ratio.index.values, ratio.values, None)
-    kr, tests_r = jr.select(nperm=nperm)
-    fr = jr.fit(kr)
-    sr, ar = Joinpoint.segments(fr, jr.x)
-    R["joinpoint_ratio"] = dict(k=kr, joins=[int(j) for j in fr["joins"]], tests=tests_r, segments=sr, aapc=ar)
+    rs = N.ratio_series(series)
+    # input file for re-analysis with the NCI Joinpoint program (rates and standard errors)
+    jin = pd.DataFrame({"year": rs.index.values})
+    for d in N.DEFS:
+        jin[f"rate_{d}"] = series[d].rate.values
+        jin[f"se_{d}"] = np.sqrt(series[d]["var"].values)
+    jin["ratio_broad_c71"] = rs.rate.values
+    jin["se_ratio_broad_c71"] = np.sqrt(rs["var"].values)
+    jin.to_csv(OUT / "tables" / "joinpoint_input.csv", index=False)
+    R["joinpoint_ratio"] = {}
+    for lab, var in [("weighted", rs["var"].values), ("unweighted", None)]:
+        jr = Joinpoint(rs.index.values, rs.rate.values, var)
+        kr, tests_r = jr.select(nperm=nperm)
+        fr = jr.fit(kr)
+        sr, ar = Joinpoint.segments(fr, jr.x)
+        R["joinpoint_ratio"][lab] = dict(k=kr, joins=[int(j) for j in fr["joins"]], tests=tests_r,
+                                         segments=sr, aapc=ar)
+    # check of the joinpoint implementation against independent code
+    from . import jpcheck
+    R["joinpoint_check"] = jpcheck.check(series, J, nperm=999 if nperm >= 999 else nperm)
     R["end_to_end"] = {d: dict(r1999=float(series[d].rate[1999]), r2024=float(series[d].rate[2024]),
                                pct=float(100 * (series[d].rate[2024] / series[d].rate[1999] - 1)))
                        for d in N.DEFS}
@@ -107,6 +123,45 @@ def run(nperm=4499, nboot=4999, nsim=2000):
     R["decomposition"]["expected_2024_at_1999_rates"]["narrow"]["observed"] = float(yr.loc[2024, "narrow"])
     R["age_bands"] = N.age_band_d43()
 
+    # substitution between behaviour blocks and deaths leaving both (revision tables)
+    from . import substitution as Sub
+    R["age_offset"] = Sub.age_offset(nboot=nboot)
+    R["old_age_detail"] = Sub.old_age_detail(nboot=nboot)
+    am, am_t = Sub.any_mention()
+    am.to_csv(OUT / "tables" / "any_mention_year.csv")
+    R["any_mention"] = dict(trend=am_t, hidden_cells=int(am.hidden.sum()),
+                            max_ub_diff=float((am.rate_ub - am.rate).max()),
+                            years={str(y): [float(r.rate), float(r.lo), float(r.hi), float(r.deaths)]
+                                   for y, r in am.iterrows()})
+    jam = Joinpoint(am.index.values, am.rate.values, am["var"].values)
+    ka, _ = jam.select(nperm=nperm)
+    fa = jam.fit(ka)
+    sa, aa = Joinpoint.segments(fa, jam.x)
+    R["any_mention"]["joinpoint"] = dict(k=ka, joins=[int(j) for j in fa["joins"]], segments=sa, aapc=aa)
+    cw, cw_t = Sub.cns_wide()
+    cw.to_csv(OUT / "tables" / "c70_c72_year.csv")
+    jcw = Joinpoint(cw.index.values, cw.rate.values, cw["var"].values)
+    kc, _ = jcw.select(nperm=nperm)
+    fc = jcw.fit(kc)
+    sc, ac_ = Joinpoint.segments(fc, jcw.x)
+    R["c70_c72"] = dict(trend=cw_t, hidden_cells=int(cw.hidden.sum()),
+                        max_ub_diff=float((cw.rate_ub - cw.rate).max()),
+                        joinpoint=dict(k=kc, joins=[int(j) for j in fc["joins"]], segments=sc, aapc=ac_),
+                        years={str(y): [float(r.rate), float(r.lo), float(r.hi), float(r.deaths)]
+                               for y, r in cw.iterrows()})
+    piv, _ = Sub.d43_attribution()
+    piv.to_csv(OUT / "tables" / "d43_mention_by_ucd_year.csv")
+    R["d43_attribution"] = {str(y): {c: (None if pd.isna(v) else float(v)) for c, v in r.items()}
+                            for y, r in piv.iterrows()}
+    dest = Sub.destinations()
+    dest.to_csv(OUT / "tables" / "destination_codes.csv", index=False)
+    R["destinations"] = Sub.destination_summary(dest)
+    R["by_sex"] = Sub.by_sex()
+    c71rec = Sub.c71_records_by_year()
+    R["c71_records"] = dict(total_1999_2020=float(c71rec.loc[1999:2020].sum()),
+                            total_2018_2024=float(c71rec.loc[2018:2024].sum()),
+                            by_year={str(y): float(v) for y, v in c71rec.items()})
+
     # descriptive
     codes = Desc.cns_codes()
     codes.to_csv(OUT / "tables" / "cns_codes_pooled_1999_2020.csv")
@@ -115,6 +170,10 @@ def run(nperm=4499, nboot=4999, nsim=2000):
     R["comparators"] = Desc.comparator_specificity()
     R["age_specificity"] = Desc.age_specificity()
     R["attribution"] = Desc.attribution()
+    for per, (a, b) in {"1999-2020": (1999, 2020), "2018-2024": (2018, 2024)}.items():
+        den = R["c71_records"]["total_%d_%d" % (a, b)]
+        R["attribution"][per]["denominator_exact"] = den
+        R["attribution"][per]["pct_exact"] = 100 * R["attribution"][per]["ucd_c70_c72"] / den
 
     # states
     st, de, sp = S.panels()

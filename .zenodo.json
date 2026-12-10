@@ -1,0 +1,52 @@
+{
+  "title": "brain-tumour-mortality-definition: analysis code and CDC WONDER query specifications",
+  "upload_type": "software",
+  "version": "1.1.0",
+  "description": "Analysis code, CDC WONDER request documents and expected-totals checks for a study of how the ICD-10 behaviour boundary (C71, D43.0-D43.2, D33.0-D33.2) affects reported brain tumour mortality in United States death certificate data, 1999 to 2024: age-standardised rates, joinpoint trends with independent validation, age-specific substitution between behaviour blocks, deaths leaving both blocks, and state comparisons. WONDER responses are not distributed; scripts re-run the archived requests against the live service.",
+  "creators": [
+    {
+      "name": "Lawson McLean, Aaron",
+      "affiliation": "Department of Neurosurgery, Jena University Hospital, Friedrich Schiller University Jena, Jena, Germany; Comprehensive Cancer Centre Central Germany (CCCG), Jena Campus, Jena, Germany",
+      "orcid": "0000-0001-5528-6905"
+    },
+    {
+      "name": "Kahr, Julian",
+      "affiliation": "Department of Neurosurgery, Jena University Hospital, Friedrich Schiller University Jena, Jena, Germany; Comprehensive Cancer Centre Central Germany (CCCG), Jena Campus, Jena, Germany"
+    },
+    {
+      "name": "Barthel, Chiara",
+      "affiliation": "Department of Neurosurgery, Jena University Hospital, Friedrich Schiller University Jena, Jena, Germany"
+    },
+    {
+      "name": "Faust, Henriette",
+      "affiliation": "Department of Neurosurgery, Jena University Hospital, Friedrich Schiller University Jena, Jena, Germany"
+    },
+    {
+      "name": "von Saß, Christiane",
+      "affiliation": "Department of Palliative Care, Brandenburg Medical School Theodor Fontane and Faculty of Health Sciences Brandenburg, Rüdersdorf bei Berlin, Germany; Department of Palliative and Neuropalliative Care, Immanuel Clinic Rüdersdorf, University Hospital of the Brandenburg Medical School Theodor Fontane, Rüdersdorf bei Berlin, Germany"
+    },
+    {
+      "name": "Neumeister, Anne",
+      "affiliation": "Department of Neurosurgery, Jena University Hospital, Friedrich Schiller University Jena, Jena, Germany; Comprehensive Cancer Centre Central Germany (CCCG), Jena Campus, Jena, Germany"
+    },
+    {
+      "name": "Senft, Christian",
+      "affiliation": "Department of Neurosurgery, Jena University Hospital, Friedrich Schiller University Jena, Jena, Germany; Comprehensive Cancer Centre Central Germany (CCCG), Jena Campus, Jena, Germany"
+    },
+    {
+      "name": "Kamp, Marcel A.",
+      "affiliation": "Department of Palliative Care, Brandenburg Medical School Theodor Fontane and Faculty of Health Sciences Brandenburg, Rüdersdorf bei Berlin, Germany; Department of Palliative and Neuropalliative Care, Immanuel Clinic Rüdersdorf, University Hospital of the Brandenburg Medical School Theodor Fontane, Rüdersdorf bei Berlin, Germany"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "brain neoplasms",
+    "mortality",
+    "death certificates",
+    "ICD-10",
+    "CDC WONDER",
+    "joinpoint regression",
+    "vital statistics"
+  ]
+}

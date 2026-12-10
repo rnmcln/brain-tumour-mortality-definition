@@ -3,9 +3,8 @@
 API queries: every queries/api/<id>.<dataset>.xml (or queries/proposed/*.xml)
 is a complete request document and is posted unchanged to
 https://wonder.cdc.gov/controller/datarequest/<dataset>, one request at a
-time. Requests are spaced 60 s apart by default (--interval, at least 30 s);
-CDC asks automated users to leave about two minutes between queries for bulk
-work.
+time. Requests are sent sequentially, 60 s apart by default (--interval, at
+least 30 s).
 
 State-level queries (queries/form/*.json) cannot be sent through the API,
 which rejects location grouping for the mortality datasets; they are posted to
@@ -18,7 +17,7 @@ using this script you accept the CDC WONDER data-use restrictions
 Usage:
   python scripts/rerun_queries.py                 # all archived API queries
   python scripts/rerun_queries.py --form          # state-level form queries
-  python scripts/rerun_queries.py --proposed      # queries not yet run
+  python scripts/rerun_queries.py --form --proposed   # state-level queries not yet run
   python scripts/rerun_queries.py --only nat_year_age_d43_d77
   python scripts/rerun_queries.py --interval 120
 """

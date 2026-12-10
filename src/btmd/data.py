@@ -125,3 +125,46 @@ def population_panel() -> pd.DataFrame:
         pops.append(p)
     pop = pd.concat(pops, axis=1).bfill(axis=1).iloc[:, 0]
     return pop
+
+
+# Tables added in the revision (December 2026). Responses are stored as
+# data/raw/api/<query id>.xml; zero and suppressed rows are requested explicitly
+# for all but the four tables first specified as proposed queries.
+NEW_QUERIES = {
+    "mcd_c71_records_by_year_d77": "Records mentioning C71 anywhere, by year, 1999-2020",
+    "mcd_c71_records_by_year_d157": "Records mentioning C71 anywhere, by year, 2018-2024",
+    "nat_year_age_cnswide_d77": "C70-C72, D32, D33, D42, D43 (all subsites) by year and age, 1999-2020",
+    "nat_year_age_cnswide_d157": "C70-C72, D32, D33, D42, D43 (all subsites) by year and age, 2018-2024",
+    "nat_year_age_meninges_d77": "C70, D32, D42 by year and age, 1999-2020",
+    "nat_year_age_meninges_d157": "C70, D32, D42 by year and age, 2018-2024",
+    "nat_year_age_othercns_d77": "C72, D33.3-D33.9, D43.3-D43.9 by year and age, 1999-2020",
+    "nat_year_age_othercns_d157": "C72, D33.3-D33.9, D43.3-D43.9 by year and age, 2018-2024",
+    "mcd_brainany_year_age_d77": "Records with C71, D33.0-D33.2 or D43.0-D43.2 in any cause field, by year and age, 1999-2020",
+    "mcd_brainany_year_age_d157": "Same, 2018-2024",
+    "mcd_d43_year_ucd113_d77": "Records mentioning D43.0-D43.2, by year and underlying cause (113 list), 1999-2020",
+    "mcd_d43_year_ucd113_d157": "Same, 2018-2024",
+    "ucd_dest_year_age_code_d77": "G93.5, G93.6, G93.8, G93.9, R90.0, C79.3, C80, D48.9 as underlying cause by year, age and code, 1999-2020",
+    "ucd_dest_year_age_code_d157": "Same, 2018-2024",
+    "nat_year_age_c70c72_d77": "C70-C72 by year and age, 1999-2020",
+    "nat_year_age_c70c72_d157": "C70-C72 by year and age, 2018-2024",
+    "nat_year_age5_c71d43_d77": "C71 and D43.0-D43.2 (split by 113 list) by year and five-year age group, 1999-2020",
+    "nat_year_age5_c71d43_d157": "Same, 2018-2024",
+    "nat_year_sex_c71d43_d77": "C71 and D43.0-D43.2 (split by 113 list) by year and sex, 1999-2020",
+    "nat_year_sex_c71d43_d157": "Same, 2018-2024",
+}
+
+
+# number of grouping variables in each added table
+NEW_QUERY_GROUPS = {q: (1 if q.startswith("mcd_c71_records") else
+                        3 if q.startswith(("ucd_dest", "nat_year_age5", "nat_year_sex")) else 2)
+                    for q in NEW_QUERIES}
+
+
+def load_new(qid: str, n: int, vals: list[str]) -> pd.DataFrame:
+    if qid not in NEW_QUERIES:
+        raise KeyError(qid)
+    df = api_table(RAW_API / f"{qid}.xml", n, vals)
+    for c in [c for c in df.columns if c.startswith("label")]:
+        df[c] = df[c].astype("object").where(df[c].isna(), df[c].astype(str).str.strip())
+    df["dataset"] = "D157" if qid.endswith("d157") else "D77"
+    return df

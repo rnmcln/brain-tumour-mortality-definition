@@ -1,7 +1,7 @@
 """Compare parsed WONDER responses in data/raw/ with the totals and cell
 fingerprints recorded in
 checks/expected_totals.json (values from the responses retrieved on
-31 July 2026). Differences after a live re-run indicate data revisions or a
+31 July 2026, and 10 December 2026 for the tables added in revision). Differences after a live re-run indicate data revisions or a
 changed request; they are reported, not corrected.
 
   python scripts/check_totals.py            # check
@@ -32,6 +32,16 @@ def current():
     for qid in D.API_QUERIES:
         try:
             t = D.load_api(qid)
+        except (FileNotFoundError, ValueError) as e:
+            out[qid] = dict(error=str(e))
+            continue
+        rows = t[~t.is_total]
+        out[qid] = dict(displayed_rows=int(len(rows)), fingerprint=fingerprint(rows),
+                        grand_total=(int(t[t.is_total].deaths.max()) if t.is_total.any() else None))
+    for qid in D.NEW_QUERIES:
+        path = D.RAW_API / f"{qid}.xml"
+        try:
+            t = D.api_table(path, D.NEW_QUERY_GROUPS[qid], ["deaths"])
         except (FileNotFoundError, ValueError) as e:
             out[qid] = dict(error=str(e))
             continue

@@ -146,17 +146,27 @@ def poisson_trends(fill=0.0):
     return res
 
 
+def ratio_series(series):
+    """Annual ratio of the broad to the C71 rate with the delta-method variance of
+    its logarithm. C71 deaths are nested in broad deaths, so with Poisson counts
+    in each age group Cov(broad, C71) = Var(C71) for the standardised rates and
+    Var(log B - log N) = Var(B)/B^2 + Var(N)/N^2 - 2 Var(N)/(B N)."""
+    b, n = series["broad"], series["narrow"]
+    ratio = b.rate / n.rate
+    vlog = b["var"] / b.rate ** 2 + n["var"] / n.rate ** 2 - 2 * n["var"] / (b.rate * n.rate)
+    return pd.DataFrame({"rate": ratio, "var": vlog * ratio ** 2})
+
+
 def ratio_trend(series):
     """Difference in log-linear slopes, broad minus narrow, via the log rate ratio.
 
     Narrow deaths are a subset of broad deaths, so the two APCs are not
     independent; regressing log(broad/narrow) on year gives the difference in
-    slopes with a valid interval.
+    slopes with an interval that accounts for the dependence.
     """
-    yrs = series["narrow"].index.values
-    ratio = series["broad"].rate.values / series["narrow"].rate.values
-    r = apc_loglinear(yrs, ratio, None, cov="hac")
-    return r
+    rs = ratio_series(series)
+    return dict(weighted=apc_loglinear(rs.index.values, rs.rate.values, rs["var"].values, cov="hac"),
+                unweighted=apc_loglinear(rs.index.values, rs.rate.values, None, cov="hac"))
 
 
 def joinpoint_all(series, nperm=4499):
@@ -174,12 +184,17 @@ def joinpoint_all(series, nperm=4499):
         k4, tests4 = jp4.select(nperm=999)
         fit4 = jp4.fit(k4)
         seg4, aapc4 = Joinpoint.segments(fit4, jp4.x)
-        out[d] = dict(kmax=jp.kmax, k=k, joins=[int(j) for j in fit["joins"]], tests=tests,
+        aapc_by_k = []
+        for kk in range(jp.kmax + 1):
+            fk = jp.fit(kk)
+            aapc_by_k.append(dict(k=kk, joins=[int(j) for j in fk["joins"]], aapc=Joinpoint.segments(fk, jp.x)[1]))
+        _, aapc4 = Joinpoint.segments(fit4, jp4.x)
+        out[d] = dict(kmax=jp.kmax, k=k, aapc_by_k=aapc_by_k, joins=[int(j) for j in fit["joins"]], tests=tests,
                       segments=segs, aapc=aapc, fitted=list(np.exp(fit["fitted"])),
                       bic=dict(k=kb, table=bics, joins=[int(j) for j in fitb["joins"]],
                                segments=segb, aapc=aapcb),
                       draft_spec=dict(k=k4, joins=[int(j) for j in fit4["joins"]], tests=tests4,
-                                      segments=seg4))
+                                      segments=seg4, aapc=aapc4))
     return out
 
 

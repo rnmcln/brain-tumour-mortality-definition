@@ -295,3 +295,38 @@ def destination_summary(dest):
                                 deaths_1=float(x.deaths.loc[P1].sum()), hidden=int(x.hidden.sum()), apc=tr,
                                 series=[float(v) for v in rate.values])
     return out
+
+
+PM = list(range(2010, 2015))
+LEAK_GROUPS = ["G93.5-G93.6", "G93.8-G93.9", "D48.9"]
+
+
+def destination_timing(dest):
+    """Combined rate of the candidate destination codes G93.5-G93.6, G93.8-G93.9
+    and D48.9 as underlying cause, pooled over 1999-2003, 2010-2014 and 2020-2024,
+    at 75-84, 85+ and 75+ years (75+ standardised within the band to the 2000
+    standard), and the year of the lowest annual G93.8-G93.9 rate at 85+."""
+    pop = D.population_panel()
+    codes = [c for g in LEAK_GROUPS for c in DEST_GROUPS[g]]
+    sub = dest[dest.code.isin(codes)]
+    out = {}
+    per = {"0": P0, "m": PM, "1": P1}
+    band_rate = {}
+    for band, ages in {"75-84": AGE_GROUPS[9:10], "85+": AGE_GROUPS[10:]}.items():
+        x = sub[sub.band == band].groupby("year").deaths.sum().reindex(YEARS).fillna(0)
+        p = pd.Series({y: float(pop.loc[y].reindex(ages).sum()) for y in YEARS})
+        band_rate[band] = {k: float(x.loc[v].sum() / p.loc[v].sum() * 1e5) for k, v in per.items()}
+    w = STD_2000.loc[AGE_GROUPS[9:]] / STD_2000.loc[AGE_GROUPS[9:]].sum()
+    band_rate["75+"] = {k: float(w.iloc[0] * band_rate["75-84"][k] + w.iloc[1] * band_rate["85+"][k]) for k in per}
+    for band, r in band_rate.items():
+        out[band] = dict(rate_0=r["0"], rate_m=r["m"], rate_1=r["1"], change=r["1"] - r["0"],
+                         change_after_2010_2014=r["1"] - r["m"])
+    g = sub[(sub.band == "85+") & sub.code.isin(DEST_GROUPS["G93.8-G93.9"])]
+    s = g.groupby("year").deaths.sum().reindex(YEARS).fillna(0)
+    p = pd.Series({y: float(pop.loc[y].reindex(AGE_GROUPS[10:]).sum()) for y in YEARS})
+    r = s / p * 1e5
+    out["g938_85p_min_year"] = int(r.idxmin())
+    out["g938_85p_min_rate"] = float(r.min())
+    out["g938_85p_rate_1999"] = float(r.loc[1999])
+    out["g938_85p_rate_2024"] = float(r.loc[2024])
+    return out

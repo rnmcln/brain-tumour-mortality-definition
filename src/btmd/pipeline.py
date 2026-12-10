@@ -156,6 +156,7 @@ def run(nperm=4499, nboot=4999, nsim=2000):
     dest = Sub.destinations()
     dest.to_csv(OUT / "tables" / "destination_codes.csv", index=False)
     R["destinations"] = Sub.destination_summary(dest)
+    R["destination_timing"] = Sub.destination_timing(dest)
     R["by_sex"] = Sub.by_sex()
     c71rec = Sub.c71_records_by_year()
     R["c71_records"] = dict(total_1999_2020=float(c71rec.loc[1999:2020].sum()),

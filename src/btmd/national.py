@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from scipy.stats import chi2
 
 from . import data as D
 from .rates import AGE_GROUPS, STD_2000, SUPPRESSION_MAX, aamr
@@ -256,7 +257,16 @@ def age_band_d43():
                            pop.loc[[(y, a) for a in ages]].sum() for y in YEARS])
         rate_b = np.array([pb.loc[[(y, a) for a in ages], "deaths"].fillna(0).sum() /
                            pop.loc[[(y, a) for a in ages]].sum() for y in YEARS])
+        # exact Poisson 95% limits of the annual rates (counts with hidden cells at zero)
+        ci = {}
+        for lab, pnl in [("d43", pu), ("narrow", pn), ("broad", pb)]:
+            dd = np.array([pnl.loc[[(y, a) for a in ages], "deaths"].fillna(0).sum() for y in YEARS])
+            pp = np.array([pop.loc[[(y, a) for a in ages]].sum() for y in YEARS])
+            lo = np.where(dd > 0, chi2.ppf(0.025, 2 * dd) / 2, 0.0) / pp * 1e5
+            hi = chi2.ppf(0.975, 2 * dd + 2) / 2 / pp * 1e5
+            ci[lab] = [[float(a), float(b)] for a, b in zip(lo, hi)]
         rows.append(dict(band=name, period="trend",
+                         ci_d43=ci["d43"], ci_narrow=ci["narrow"], ci_broad=ci["broad"],
                          apc_d43=apc_loglinear(yrs, rate_u, None, cov="hac"),
                          apc_narrow=apc_loglinear(yrs, rate_n, None, cov="hac"),
                          apc_broad=apc_loglinear(yrs, rate_b, None, cov="hac"),

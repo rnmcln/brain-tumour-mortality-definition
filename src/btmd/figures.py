@@ -214,7 +214,9 @@ def figure2(R):
         for key, c, m, lab in [("rate_broad", INK, "s", "Broad"), ("rate_narrow", ACCENT, "o", "C71"),
                                ("rate_d43", GREY, "D", "D43.0–D43.2")]:
             v = np.array(r[key])
-            ax.plot(yrs, v, color=c, lw=0.6, marker=m, ms=1.9, mfc="white", mec=c, mew=0.5)
+            lim = np.array(r[key.replace("rate_", "ci_")])
+            ax.vlines(yrs, lim[:, 0], lim[:, 1], color=c, lw=0.4, zorder=1)
+            ax.plot(yrs, v, color=c, lw=0.6, marker=m, ms=1.9, mfc="white", mec=c, mew=0.5, zorder=2)
             if i == 0:
                 ypos = {"rate_broad": v[:6].mean() + 2.6, "rate_narrow": v[:6].mean() - 2.6,
                         "rate_d43": v[:6].mean() + 2.4}[key]

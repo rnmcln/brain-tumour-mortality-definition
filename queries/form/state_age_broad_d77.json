@@ -1,0 +1,22 @@
+{
+ "dataset": "D77",
+ "dataset_label": "Multiple Cause of Death, 1999-2020",
+ "dataset_vintage": "2020",
+ "description": "broad underlying cause by state of residence and ten-year age group, pooled 1999-2020 (interactive form; the API rejects location grouping)",
+ "parameters": {
+  "B_1": "D77.V9-level1",
+  "B_2": "D77.V5",
+  "B_3": "*None*",
+  "B_4": "*None*",
+  "B_5": "*None*",
+  "M_1": "D77.M1",
+  "M_2": "D77.M2",
+  "M_3": "D77.M3",
+  "V_D77.V2": "C71.0\nC71.1\nC71.2\nC71.3\nC71.4\nC71.5\nC71.6\nC71.7\nC71.8\nC71.9\nD43.0\nD43.1\nD43.2\nD33.0\nD33.1\nD33.2",
+  "O_V2_fmode": "fadv",
+  "O_ucd": "D77.V2",
+  "O_age": "D77.V5",
+  "O_javascript": "off",
+  "O_show_totals": "false"
+ }
+}

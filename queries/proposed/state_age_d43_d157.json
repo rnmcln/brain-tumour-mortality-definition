@@ -1,0 +1,22 @@
+{
+ "dataset": "D157",
+ "dataset_label": "Multiple Cause of Death, 2018-2024, Single Race",
+ "dataset_vintage": "2024",
+ "description": "D43 underlying cause by state of residence and ten-year age group, pooled 2018-2024",
+ "parameters": {
+  "B_1": "D157.V9-level1",
+  "B_2": "D157.V5",
+  "B_3": "*None*",
+  "B_4": "*None*",
+  "B_5": "*None*",
+  "M_1": "D157.M1",
+  "M_2": "D157.M2",
+  "M_3": "D157.M3",
+  "V_D157.V2": "D43.0\nD43.1\nD43.2",
+  "O_V2_fmode": "fadv",
+  "O_ucd": "D157.V2",
+  "O_age": "D157.V5",
+  "O_javascript": "off",
+  "O_show_totals": "false"
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "nat_year_narrow_d77": {
+  "displayed_rows": 22,
+  "fingerprint": "ad71a7a4d6f1cd08",
+  "grand_total": 315538
+ },
+ "nat_year_broad_d77": {
+  "displayed_rows": 22,
+  "fingerprint": "5cb515bc6cacf0ed",
+  "grand_total": 371454
+ },
+ "nat_year_narrow_d157": {
+  "displayed_rows": 7,
+  "fingerprint": "8c7290be9dd1a362",
+  "grand_total": 122035
+ },
+ "nat_year_broad_d157": {
+  "displayed_rows": 7,
+  "fingerprint": "cca1a7c08156d794",
+  "grand_total": 133797
+ },
+ "nat_year_age_narrow_d77": {
+  "displayed_rows": 239,
+  "fingerprint": "ca4b1a1fcdb99da1",
+  "grand_total": null
+ },
+ "nat_year_age_broad_d77": {
+  "displayed_rows": 242,
+  "fingerprint": "4dba669f7a276195",
+  "grand_total": null
+ },
+ "nat_year_age_d43_d77": {
+  "displayed_rows": 242,
+  "fingerprint": "6ad9702128394858",
+  "grand_total": null
+ },
+ "nat_year_age_narrow_d157": {
+  "displayed_rows": 75,
+  "fingerprint": "b47953c4ecebd918",
+  "grand_total": null
+ },
+ "nat_year_age_broad_d157": {
+  "displayed_rows": 77,
+  "fingerprint": "ba48b1dc494f33c3",
+  "grand_total": null
+ },
+ "nat_year_age_d43_d157": {
+  "displayed_rows": 73,
+  "fingerprint": "0067611bba06127c",
+  "grand_total": null
+ },
+ "nat_year_c71code_d77": {
+  "displayed_rows": 215,
+  "fingerprint": "2d8187a43093341a",
+  "grand_total": null
+ },
+ "nat_year_c71code_d157": {
+  "displayed_rows": 69,
+  "fingerprint": "199a36ec226c1d55",
+  "grand_total": null
+ },
+ "nat_year_dcode_d77": {
+  "displayed_rows": 226,
+  "fingerprint": "e4b4bf0d1cb1e39d",
+  "grand_total": 76405
+ },
+ "nat_year_dcode_d157": {
+  "displayed_rows": 77,
+  "fingerprint": "eb9f4ed509bff921",
+  "grand_total": 19570
+ },
+ "nat_code_c69c72_d77": {
+  "displayed_rows": 27,
+  "fingerprint": "0caa100a7d6140b0",
+  "grand_total": 327586
+ },
+ "nat_code_dblock_d77": {
+  "displayed_rows": 18,
+  "fingerprint": "044851c635797d8b",
+  "grand_total": null
+ },
+ "nat_age_c71code_d77": {
+  "displayed_rows": 93,
+  "fingerprint": "9a2fb06c746ffdb2",
+  "grand_total": null
+ },
+ "nat_code_comparators_d77": {
+  "displayed_rows": 147,
+  "fingerprint": "3e03dcccf2b93bfe",
+  "grand_total": 8974426
+ },
+ "mcd_c71_by_ucd113_d77": {
+  "displayed_rows": 90,
+  "fingerprint": "e38adb02e0eb4b85",
+  "grand_total": null
+ },
+ "mcd_c71_by_ucd113_d157": {
+  "displayed_rows": 72,
+  "fingerprint": "cf8ba0581737883a",
+  "grand_total": null
+ },
+ "state_age_narrow_d77": {
+  "displayed_rows": 499,
+  "fingerprint": "48d62a77cd7bb0eb",
+  "jurisdictions": 51
+ },
+ "state_age_broad_d77": {
+  "displayed_rows": 523,
+  "fingerprint": "b73f6a24ab0759c2",
+  "jurisdictions": 51
+ },
+ "state_age_d43_d77": {
+  "displayed_rows": 412,
+  "fingerprint": "00f850c691c46f70",
+  "jurisdictions": 51
+ }
+}

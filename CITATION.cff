@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "brain-tumour-mortality-definition: analysis code and query specifications"
+type: software
+license: MIT
+repository-code: "https://github.com/rnmcln/brain-tumour-mortality-definition"
+authors:
+  - family-names: Lawson McLean
+    given-names: Aaron
+    orcid: "https://orcid.org/0000-0001-5528-6905"
+  - family-names: Kahr
+    given-names: Julian
+  - family-names: Barthel
+    given-names: Chiara
+  - family-names: Faust
+    given-names: Henriette
+  - family-names: von Saß
+    given-names: Christiane
+  - family-names: Neumeister
+    given-names: Anne
+  - family-names: Senft
+    given-names: Christian
+  - family-names: Kamp
+    given-names: Marcel A.
+keywords:
+  - brain neoplasms
+  - mortality
+  - death certificates
+  - ICD-10
+  - CDC WONDER
+date-released: "2026-12-10"
+version: "1.0.0"

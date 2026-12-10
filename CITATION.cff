@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
-title: "brain-tumour-mortality-definition: analysis code and query specifications"
+title: "brain-tumour-mortality-definition: analysis code and CDC WONDER query specifications"
 type: software
 license: MIT
 repository-code: "https://github.com/rnmcln/brain-tumour-mortality-definition"

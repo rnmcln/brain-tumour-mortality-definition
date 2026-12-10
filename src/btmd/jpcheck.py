@@ -153,7 +153,8 @@ def muggeo(years, rates, k, start):
     if not r.get("converged"):
         return dict(converged=False)
     est = r["estimates"]
-    bps = [float(est[f"breakpoint{i + 1}"]["estimate"]) for i in range(k)]
+    # rounded: the iterative fit differs between runs in the last binary digit
+    bps = [round(float(est[f"breakpoint{i + 1}"]["estimate"]), 10) for i in range(k)]
     return dict(converged=True, breakpoints=bps)
 
 

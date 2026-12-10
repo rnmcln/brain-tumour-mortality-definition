@@ -8,7 +8,7 @@ Analyses of brain tumour mortality from United States vital statistics usually c
 
 ## Data
 
-Underlying-cause and multiple-cause deaths and populations from the CDC WONDER Multiple Cause of Death databases: file D77 (1999 to 2020, bridged race) and file D157 (2018 to 2024, single race). National tables were requested through the WONDER API; state tables through the interactive request form, because the API does not allow grouping by geography. D77 is used to 2020 and D157 from 2021; the overlapping years agree cell for cell. WONDER suppresses counts of 1 to 9; suppressed cells are treated as zero, with an upper bound of 9, and are never recovered from totals. Requests were sent sequentially with at least 30 s between requests.
+Underlying-cause and multiple-cause deaths and populations from the CDC WONDER Multiple Cause of Death databases: file D77 (1999 to 2020, bridged race) and file D157 (2018 to 2024, single race). National tables were requested through the WONDER API; state tables through the interactive request form, because the API does not allow grouping by geography. D77 is used to 2020 and D157 from 2021; the overlapping years agree cell for cell. WONDER suppresses counts of 1 to 9; suppressed cells are treated as zero, with an upper bound of 9, and are never recovered from totals. Requests were sent one at a time; the query times recorded in the responses were at least 2 s apart (median 17 s) in the July 2026 extraction and at least 31 s apart (median 33 s) in December 2026.
 
 ## Methods
 

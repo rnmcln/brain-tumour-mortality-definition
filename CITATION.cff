@@ -4,6 +4,7 @@ title: "brain-tumour-mortality-definition: analysis code and CDC WONDER query sp
 type: software
 license: MIT
 repository-code: "https://github.com/rnmcln/brain-tumour-mortality-definition"
+doi: "10.5281/zenodo.25047706"
 authors:
   - family-names: Lawson McLean
     given-names: Aaron

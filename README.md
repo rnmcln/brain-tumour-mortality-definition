@@ -62,7 +62,7 @@ Use of CDC WONDER data is subject to the CDC data use restrictions (https://wond
 
 ## Citation
 
-See `CITATION.cff`. Archived release: https://doi.org/[ZENODO_DOI_C71].
+See `CITATION.cff`. Archived release: https://doi.org/10.5281/zenodo.25047706.
 
 ## Licence
 

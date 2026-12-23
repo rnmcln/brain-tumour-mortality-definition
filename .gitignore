@@ -1,0 +1,7 @@
+# WONDER responses and everything derived from them are not distributed
+data/raw/
+results/
+figures/
+__pycache__/
+*.pyc
+.DS_Store

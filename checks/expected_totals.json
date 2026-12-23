@@ -1,0 +1,260 @@
+{
+ "nat_year_narrow_d77": {
+  "displayed_rows": 22,
+  "hides_counts": false,
+  "fingerprint": "ad71a7a4d6f1cd08",
+  "grand_total": 315538
+ },
+ "nat_year_broad_d77": {
+  "displayed_rows": 22,
+  "hides_counts": false,
+  "fingerprint": "5cb515bc6cacf0ed",
+  "grand_total": 371454
+ },
+ "nat_year_narrow_d157": {
+  "displayed_rows": 7,
+  "hides_counts": false,
+  "fingerprint": "8c7290be9dd1a362",
+  "grand_total": 122035
+ },
+ "nat_year_broad_d157": {
+  "displayed_rows": 7,
+  "hides_counts": false,
+  "fingerprint": "cca1a7c08156d794",
+  "grand_total": 133797
+ },
+ "nat_year_age_narrow_d77": {
+  "displayed_rows": 239,
+  "hides_counts": true,
+  "fingerprint": "7289688dcf9dc012",
+  "grand_total": null
+ },
+ "nat_year_age_broad_d77": {
+  "displayed_rows": 242,
+  "hides_counts": true,
+  "fingerprint": "90047ef48e852aad",
+  "grand_total": null
+ },
+ "nat_year_age_d43_d77": {
+  "displayed_rows": 242,
+  "hides_counts": true,
+  "fingerprint": "90047ef48e852aad",
+  "grand_total": null
+ },
+ "nat_year_age_narrow_d157": {
+  "displayed_rows": 75,
+  "hides_counts": true,
+  "fingerprint": "aabac71b0300feb5",
+  "grand_total": null
+ },
+ "nat_year_age_broad_d157": {
+  "displayed_rows": 77,
+  "hides_counts": true,
+  "fingerprint": "5a47be3724f2822f",
+  "grand_total": null
+ },
+ "nat_year_age_d43_d157": {
+  "displayed_rows": 73,
+  "hides_counts": true,
+  "fingerprint": "a11043419ee397c0",
+  "grand_total": null
+ },
+ "nat_year_c71code_d77": {
+  "displayed_rows": 215,
+  "hides_counts": true,
+  "fingerprint": "c6ba4db00f5f5e44",
+  "grand_total": null
+ },
+ "nat_year_c71code_d157": {
+  "displayed_rows": 69,
+  "hides_counts": true,
+  "fingerprint": "f324cebe3e8dce67",
+  "grand_total": null
+ },
+ "nat_year_dcode_d77": {
+  "displayed_rows": 226,
+  "hides_counts": true,
+  "fingerprint": "1efc78aa261ebcb8",
+  "grand_total": null
+ },
+ "nat_year_dcode_d157": {
+  "displayed_rows": 77,
+  "hides_counts": true,
+  "fingerprint": "78006607173c8b4b",
+  "grand_total": null
+ },
+ "nat_code_c69c72_d77": {
+  "displayed_rows": 27,
+  "hides_counts": true,
+  "fingerprint": "0fbabdd8c0f2bbda",
+  "grand_total": null
+ },
+ "nat_code_dblock_d77": {
+  "displayed_rows": 18,
+  "hides_counts": true,
+  "fingerprint": "49e956f01c4313a8",
+  "grand_total": null
+ },
+ "nat_age_c71code_d77": {
+  "displayed_rows": 93,
+  "hides_counts": true,
+  "fingerprint": "ec069c99d9273b62",
+  "grand_total": null
+ },
+ "nat_code_comparators_d77": {
+  "displayed_rows": 147,
+  "hides_counts": true,
+  "fingerprint": "39a7822d2e042471",
+  "grand_total": null
+ },
+ "mcd_c71_by_ucd113_d77": {
+  "displayed_rows": 90,
+  "hides_counts": true,
+  "fingerprint": "9e89a3c2136dfd94",
+  "grand_total": null
+ },
+ "mcd_c71_by_ucd113_d157": {
+  "displayed_rows": 72,
+  "hides_counts": true,
+  "fingerprint": "22a73e8c1f4bd001",
+  "grand_total": null
+ },
+ "mcd_c71_records_by_year_d77": {
+  "displayed_rows": 22,
+  "hides_counts": false,
+  "fingerprint": "b735d73d87d20911",
+  "grand_total": 328927
+ },
+ "mcd_c71_records_by_year_d157": {
+  "displayed_rows": 7,
+  "hides_counts": false,
+  "fingerprint": "0016b03b9edceeac",
+  "grand_total": 128256
+ },
+ "nat_year_age_cnswide_d77": {
+  "displayed_rows": 242,
+  "hides_counts": true,
+  "fingerprint": "326719e7d2109ddb",
+  "grand_total": null
+ },
+ "nat_year_age_cnswide_d157": {
+  "displayed_rows": 77,
+  "hides_counts": true,
+  "fingerprint": "de422a24d783651a",
+  "grand_total": null
+ },
+ "nat_year_age_meninges_d77": {
+  "displayed_rows": 144,
+  "hides_counts": true,
+  "fingerprint": "aba2c61d465ff557",
+  "grand_total": null
+ },
+ "nat_year_age_meninges_d157": {
+  "displayed_rows": 48,
+  "hides_counts": true,
+  "fingerprint": "bcd6b5e19eca387e",
+  "grand_total": null
+ },
+ "nat_year_age_othercns_d77": {
+  "displayed_rows": 138,
+  "hides_counts": true,
+  "fingerprint": "3a6d2551a67cf559",
+  "grand_total": null
+ },
+ "nat_year_age_othercns_d157": {
+  "displayed_rows": 48,
+  "hides_counts": true,
+  "fingerprint": "17971a6487e06bd4",
+  "grand_total": null
+ },
+ "mcd_brainany_year_age_d77": {
+  "displayed_rows": 264,
+  "hides_counts": true,
+  "fingerprint": "5122aff06ff69d3e",
+  "grand_total": null
+ },
+ "mcd_brainany_year_age_d157": {
+  "displayed_rows": 84,
+  "hides_counts": true,
+  "fingerprint": "e356f800fecbadbc",
+  "grand_total": null
+ },
+ "mcd_d43_year_ucd113_d77": {
+  "displayed_rows": 3014,
+  "hides_counts": true,
+  "fingerprint": "04a6dd3fc44a48a1",
+  "grand_total": null
+ },
+ "mcd_d43_year_ucd113_d157": {
+  "displayed_rows": 959,
+  "hides_counts": true,
+  "fingerprint": "bb5e1b6a461e662d",
+  "grand_total": null
+ },
+ "ucd_dest_year_age_code_d77": {
+  "displayed_rows": 2112,
+  "hides_counts": true,
+  "fingerprint": "1648ba223e6cb5f2",
+  "grand_total": null
+ },
+ "ucd_dest_year_age_code_d157": {
+  "displayed_rows": 672,
+  "hides_counts": true,
+  "fingerprint": "6ff0fa40fcc35d02",
+  "grand_total": null
+ },
+ "nat_year_age_c70c72_d77": {
+  "displayed_rows": 264,
+  "hides_counts": true,
+  "fingerprint": "5122aff06ff69d3e",
+  "grand_total": null
+ },
+ "nat_year_age_c70c72_d157": {
+  "displayed_rows": 84,
+  "hides_counts": true,
+  "fingerprint": "e356f800fecbadbc",
+  "grand_total": null
+ },
+ "nat_year_age5_c71d43_d77": {
+  "displayed_rows": 1518,
+  "hides_counts": true,
+  "fingerprint": "00df44de92460ec2",
+  "grand_total": null
+ },
+ "nat_year_age5_c71d43_d157": {
+  "displayed_rows": 483,
+  "hides_counts": true,
+  "fingerprint": "b91d8cf609482e14",
+  "grand_total": null
+ },
+ "nat_year_sex_c71d43_d77": {
+  "displayed_rows": 132,
+  "hides_counts": false,
+  "fingerprint": "d2fc8d640b96b9c3",
+  "grand_total": null
+ },
+ "nat_year_sex_c71d43_d157": {
+  "displayed_rows": 42,
+  "hides_counts": false,
+  "fingerprint": "54391daec4ce24b2",
+  "grand_total": null
+ },
+ "state_age_narrow_d77": {
+  "displayed_rows": 499,
+  "hides_counts": true,
+  "fingerprint": "ba031e39d7675552",
+  "jurisdictions": 51
+ },
+ "state_age_broad_d77": {
+  "displayed_rows": 523,
+  "hides_counts": true,
+  "fingerprint": "fe93bb0c3c499692",
+  "jurisdictions": 51
+ },
+ "state_age_d43_d77": {
+  "displayed_rows": 412,
+  "hides_counts": true,
+  "fingerprint": "2b65a5b6ad610e38",
+  "jurisdictions": 51
+ }
+}
